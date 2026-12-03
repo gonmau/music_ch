@@ -104,9 +104,14 @@ jobs:
         if: ${{ github.event.inputs.ai_bg == 'true' }}
         working-directory: music
         continue-on-error: true
+        env:
+          BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || '' }}
         run: python ai_bg.py --tracks "out/vol$(printf %02d $VOL)_tracks.json" --seed "$VOL" --source "${{ github.event.inputs.bg_source }}"
       - name: 영상 만들기 (곡마다 비주얼 랜덤)
         working-directory: music
+        env:
+          BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || '' }}
+          SNOW: ${{ github.event.inputs.theme == 'winter' && '1' || '0' }}
         run: |
           N="out/vol$(printf %02d $VOL)"
           python visual.py album --audio "$N.mp3" --tracks "${N}_tracks.json" --out "$N.mp4" --lp $([ "${{ github.event.inputs.captions }}" = "true" ] && echo --captions) --seed "$VOL" --corner "${{ github.event.inputs.corner }}"

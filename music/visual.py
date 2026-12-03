@@ -26,13 +26,24 @@ def background(seed):
     a = np.asarray(img.filter(ImageFilter.GaussianBlur(14))).astype("float32"); yy, xx = np.ogrid[:H, :W]
     return a * np.clip(1 - .55 * (((xx - W / 2) / (W / 1.25)) ** 2 + ((yy - H / 2) / (H / 1.15)) ** 2), .25, 1)[..., None]
 
+BRIGHT = float(os.environ.get("BG_BRIGHT", "0") or 0)      # 0=기본(어둡고 따뜻하게), 0.9 안팎=밝고 맑게 (겨울 등)
+SNOW = os.environ.get("SNOW", "0") == "1"
+_SN = np.random.RandomState(7); _SN_N = 130
+_SN_X, _SN_S, _SN_R, _SN_P, _SN_A = _SN.rand(_SN_N), .035 + _SN.rand(_SN_N) * .06, 1.2 + _SN.rand(_SN_N) ** 2 * 3.6, _SN.rand(_SN_N) * 6.28, .5 + _SN.rand(_SN_N) * .5
+def draw_snow(fr, T):
+    """눈 내리는 효과: 결정 입자가 천천히 떨어지며 좌우로 살랑인다 (큰 입자일수록 빠르고 선명)"""
+    d = ImageDraw.Draw(fr, "RGBA"); k = H / 720
+    for i in range(_SN_N):
+        y = ((T * _SN_S[i] * (.6 + _SN_R[i] / 4)) + i / _SN_N) % 1.0 * (H + 20) - 10; x = (_SN_X[i] + .02 * np.sin(T * .6 + _SN_P[i])) % 1.0 * W; r = _SN_R[i] * k
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(150 + 90 * _SN_A[i])))
+
 def load_bg(path):
     """AI 배경 이미지를 1280x720으로 맞추고 어둡고 따뜻하게, 가장자리를 어둡게 (비주얼과 글자가 잘 보이도록)"""
     im = Image.open(path).convert("RGB").filter(ImageFilter.GaussianBlur(3)); w, h = im.size   # 약한 블러: 혹시 생긴 글자를 읽을 수 없게 + 아날로그 느낌
     r = max(W / w, H / h); im = im.resize((int(w * r) + 1, int(h * r) + 1), Image.LANCZOS)
-    ox, oy = (im.width - W) // 2, (im.height - H) // 2; a = np.asarray(im.crop((ox, oy, ox + W, oy + H))).astype("float32") * .62
-    a *= np.array([1.04, 1.0, .93]); yy, xx = np.ogrid[:H, :W]
-    return a * np.clip(1 - .6 * (((xx - W / 2) / (W / 1.2)) ** 2 + ((yy - H / 2) / (H / 1.1)) ** 2), .3, 1)[..., None]
+    ox, oy = (im.width - W) // 2, (im.height - H) // 2; a = np.asarray(im.crop((ox, oy, ox + W, oy + H))).astype("float32") * (BRIGHT or .62)
+    a *= np.array([.98, 1.01, 1.06]) if BRIGHT else np.array([1.04, 1.0, .93]); yy, xx = np.ogrid[:H, :W]
+    return np.clip(a, 0, 255) * np.clip(1 - (.3 if BRIGHT else .6) * (((xx - W / 2) / (W / 1.2)) ** 2 + ((yy - H / 2) / (H / 1.1)) ** 2), .3, 1)[..., None]
 
 def keyboard_layout(lo=36, hi=96, x0=90, x1=W - 90):
     whites = [m for m in range(lo, hi + 1) if m % 12 in (0, 2, 4, 5, 7, 9, 11)]; wk = (x1 - x0) / len(whites); pos = {}
@@ -214,7 +225,9 @@ def render_lp(audio, tracks, out, base_dir=".", w=W, h=H, xfade=6.0, blend=1.5, 
         def base(j): return scenes[j].base(max(0, T - tracks[j]["start"]), g)
         near = next((j for j in range(n - 1) if abs(T - bounds[j]) < blend / 2), None)
         f = Image.blend(base(near), base(near + 1), (T - bounds[near] + blend / 2) / blend) if near is not None else base(next(j for j, bb in enumerate(bounds) if T < bb))
-        wd = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fr = f.convert("RGBA"); d = ImageDraw.Draw(fr, "RGBA")
+        wd = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fr = f.convert("RGBA")
+        if SNOW: draw_snow(fr, T)
+        d = ImageDraw.Draw(fr, "RGBA")
         alpha = _ease(T / .8); spd = _ease(T / 1.6) * (1 - .75 * _ease((T - (e0 + .5)) / 2.0)); ang += spd / FPS * 360 * .555
         if T < D0: th, lift = th_rest, 1.0
         elif T < D1: th = th_rest + (th_out - th_rest) * _ease((T - D0) / (D1 - D0)); lift = 1 - _ease((T - D1 + .3) / .3)

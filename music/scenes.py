@@ -130,11 +130,11 @@ def _T(key, line1, head_en, moods, intro_ko, intro_en, scenes):
 _RAW = [
  _T("winter", "겨울 밤에 듣는", "Winter Night 80s & 90s Piano Ballads", ["newage", "minor80", "ballad90"],
     "눈 내리는 창밖을 바라보던 겨울 밤의 고요함", "the hush of a winter night watching snow fall outside the window", [
-    ("snow falling outside a dark apartment window, warm lamp glow reflected on the glass, blurred", [("눈 내리는 창가의 불빛", "Lamplight by the Snowy Window"), ("첫눈이 쌓이는 밤", "The Night the First Snow Settled")]),
-    ("frosted window with warm yellow streetlights outside, snowy empty street, blurred bokeh", [("서리 낀 창문 너머", "Beyond the Frosted Window"), ("눈 덮인 골목의 가로등", "Streetlamp in the Snowy Alley")]),
-    ("a steaming mug on a wooden table by a window at night, snow outside, soft lamp", [("김 서린 머그잔", "A Steaming Mug"), ("따뜻한 차 한 잔의 밤", "A Night with a Cup of Tea")]),
-    ("snow covered rooftops under a dark blue night sky, distant warm windows", [("눈 덮인 지붕 위의 밤", "Night over Snowy Rooftops"), ("멀리 켜진 창문들", "Distant Lit Windows")]),
-    ("a wool blanket and a small lamp in a dim living room, winter night, snow on the window", [("담요 속의 겨울", "Winter Under a Blanket"), ("눈 오는 밤의 거실", "Living Room on a Snowy Night")])]),
+    ("snow falling outside a bright cozy apartment window, soft daylight and warm lamp glow, pale blue and white, blurred", [("눈 내리는 창가의 불빛", "Lamplight by the Snowy Window"), ("첫눈이 쌓이는 밤", "The Night the First Snow Settled")]),
+    ("frosted window with warm yellow streetlights outside, snowy empty street at blue hour, glowing golden lights, bright snow, blurred bokeh", [("서리 낀 창문 너머", "Beyond the Frosted Window"), ("눈 덮인 골목의 가로등", "Streetlamp in the Snowy Alley")]),
+    ("a steaming mug on a light wooden table by a window, bright snowy view outside, soft warm lamp", [("김 서린 머그잔", "A Steaming Mug"), ("따뜻한 차 한 잔의 밤", "A Night with a Cup of Tea")]),
+    ("snow covered rooftops under a soft twilight sky of pale blue and pink, distant warm windows", [("눈 덮인 지붕 위의 밤", "Night over Snowy Rooftops"), ("멀리 켜진 창문들", "Distant Lit Windows")]),
+    ("a cream wool blanket and a small lamp in a bright cozy living room, snow on the window", [("담요 속의 겨울", "Winter Under a Blanket"), ("눈 오는 밤의 거실", "Living Room on a Snowy Night")])]),
  _T("rainy", "비 오는 밤에 듣는", "Rainy Night 80s & 90s Piano Ballads", ["minor80", "ballad90"],
     "빗방울이 유리창을 타고 흐르던 밤의 쓸쓸한 여운", "the lonely afterglow of a night when raindrops ran down the window", [
     ("rain streaking a dark window, blurred city lights outside", [("비 내리는 밤 창가", "Rainy Night Window"), ("빗물이 흐르는 유리창", "Rain Running Down the Glass")]),
