@@ -23,18 +23,19 @@ def dt(path, size, y, color, t0, t1, fade=1.0, x="(w-text_w)/2"):
     return (f"drawtext=fontfile='{FONT}':textfile='{path}':fontsize={size}:fontcolor={color}:alpha='{al}':x={x}:y={y}:line_spacing=14:"
             f"shadowcolor=black@0.7:shadowx=2:shadowy=2")
 
+# 유튜브 쇼츠 화면은 아래쪽(약 y>1540)에 채널명·설명·버튼이 덮이고 위쪽(y<260)에 검색 버튼이 있다 → 글자는 y 300~1540 안에만 둔다
 def make(video, t, start, dur, out):
     parts = []
-    parts.append(dt(txt("밤의 B면 · B-Side Night"), 40, 150, "0xF5E6CF", 0.3, dur, 0.8))
-    parts.append(dt(txt(t.get("title", "")), 64, 1330, "0xFAECD6", 0.8, dur, 1.0))
+    parts.append(dt(txt("밤의 B면 · B-Side Night"), 40, 300, "0xF5E6CF", 0.3, dur, 0.8))
+    parts.append(dt(txt(t.get("title", "")), 64, 1100, "0xFAECD6", 0.8, dur, 1.0))
     if t.get("title_en"):
-        parts.append(dt(txt(t["title_en"]), 36, 1420, "0xE6D6BC", 1.2, dur, 1.0))
+        parts.append(dt(txt(t["title_en"]), 36, 1190, "0xE6D6BC", 1.2, dur, 1.0))
     if t.get("cap"):
-        parts.append(dt(txt(wrap(t["cap"], 16)), 46, 1520, "0xF0E2CC", 4.0, dur - 3, 1.2))
+        parts.append(dt(txt(wrap(t["cap"], 16)), 46, 1270, "0xF0E2CC", 4.0, dur - 3, 1.2))
     if t.get("cap_en"):
-        parts.append(dt(txt(wrap(t["cap_en"], 34)), 30, 1700, "0xDCCFB8", 5.0, dur - 3, 1.2))
+        parts.append(dt(txt(wrap(t["cap_en"], 34)), 30, 1460, "0xDCCFB8", 5.0, dur - 3, 1.2))
     vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:6,eq=brightness=-0.22[bg];"
-          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-80[v];[v]" + ",".join(parts) + "[o]")
+          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-200[v];[v]" + ",".join(parts) + "[o]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-t", str(dur), "-i", video, "-filter_complex", vf, "-map", "[o]", "-map", "0:a",
                     "-af", f"afade=t=in:d=0.6,afade=t=out:st={dur - 1.8}:d=1.8", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
                     "-r", "30", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
