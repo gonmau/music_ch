@@ -37,6 +37,27 @@ def draw_snow(fr, T):
         y = ((T * _SN_S[i] * (.6 + _SN_R[i] / 4)) + i / _SN_N) % 1.0 * (H + 20) - 10; x = (_SN_X[i] + .02 * np.sin(T * .6 + _SN_P[i])) % 1.0 * W; r = _SN_R[i] * k
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(150 + 90 * _SN_A[i])))
 
+FIREWORKS = os.environ.get("FIREWORKS", "0") == "1"
+_FW_COLS = [(255, 120, 190), (255, 210, 90), (110, 220, 255), (170, 130, 255), (255, 150, 80), (140, 255, 190)]
+def draw_fireworks(fr, T):
+    """폭죽/불꽃: 3~4초마다 어딘가에서 터져 방사형 불똥이 퍼졌다가 중력으로 처지며 사라진다 (결정적이라 프레임마다 같은 결과)"""
+    d = ImageDraw.Draw(fr, "RGBA"); k = H / 720; per = 2.4
+    for n in range(int(T / per) - 2, int(T / per) + 1):
+        if n < 0: continue
+        rs = np.random.RandomState(n * 7919 + 13)
+        for b in range(1 + (n % 2)):          # 가끔 두 발 동시에
+            t0 = n * per + b * .35 + rs.rand() * .8; u = T - t0
+            if u < 0 or u > 2.6: continue
+            cx, cy = (.12 + .76 * rs.rand()) * W, (.1 + .45 * rs.rand()) * H; col = _FW_COLS[rs.randint(0, len(_FW_COLS))]; col2 = _FW_COLS[rs.randint(0, len(_FW_COLS))]
+            nP = 96; ang = np.linspace(0, 6.283, nP, endpoint=False) + rs.rand(); sp = (150 + 110 * rs.rand(nP)) * k
+            if u < .45:        # 솟아오르는 꼬리
+                yy = cy + (1 - u / .45) * 260 * k; d.ellipse([cx - 3 * k, yy - 3 * k, cx + 3 * k, yy + 3 * k], fill=(255, 235, 190, 230)); continue
+            e = u - .45; fade = max(0.0, 1 - e / 2.0)
+            for j in range(nP):
+                r = sp[j] * (1 - np.exp(-e * 2.6)) / 1.0; x = cx + np.cos(ang[j]) * r; y = cy + np.sin(ang[j]) * r + 90 * k * e * e; c = col if j % 3 else col2; s = (4.6 - 2 * e / 2) * k
+                d.ellipse([x - s, y - s, x + s, y + s], fill=c + (int(235 * fade),))
+                if e < 1.2: x2 = x - np.cos(ang[j]) * r * .12; y2 = y - np.sin(ang[j]) * r * .12; d.ellipse([x2 - s * .6, y2 - s * .6, x2 + s * .6, y2 + s * .6], fill=c + (int(110 * fade),))
+
 def load_bg(path):
     """AI 배경 이미지를 1280x720으로 맞추고 어둡고 따뜻하게, 가장자리를 어둡게 (비주얼과 글자가 잘 보이도록)"""
     im = Image.open(path).convert("RGB").filter(ImageFilter.GaussianBlur(3)); w, h = im.size   # 약한 블러: 혹시 생긴 글자를 읽을 수 없게 + 아날로그 느낌
@@ -227,6 +248,7 @@ def render_lp(audio, tracks, out, base_dir=".", w=W, h=H, xfade=6.0, blend=1.5, 
         f = Image.blend(base(near), base(near + 1), (T - bounds[near] + blend / 2) / blend) if near is not None else base(next(j for j, bb in enumerate(bounds) if T < bb))
         wd = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fr = f.convert("RGBA")
         if SNOW: draw_snow(fr, T)
+        if FIREWORKS: draw_fireworks(fr, T)
         d = ImageDraw.Draw(fr, "RGBA")
         alpha = _ease(T / .8); spd = _ease(T / 1.6) * (1 - .75 * _ease((T - (e0 + .5)) / 2.0)); ang += spd / FPS * 360 * .555
         if T < D0: th, lift = th_rest, 1.0

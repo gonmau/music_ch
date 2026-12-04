@@ -42,14 +42,16 @@ def main():
     ap.add_argument("--minutes", type=float, default=60); ap.add_argument("--out", default="out/album"); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--texture", default="lp", choices=["lp", "tape", "none"]); ap.add_argument("--moods", default="ballad90,minor80,citypop80"); ap.add_argument("--vol", type=int, default=1); ap.add_argument("--theme", default="", help="밤의 서사: winter rainy happy anticipation flutter hard tired blue fire (비우면 기존 방식)")
     ap.add_argument("--pad", type=float, default=.5, help="곡에 약한 패드를 얹을 확률 (0~1)"); ap.add_argument("--xfade", type=float, default=6.0)
-    a = ap.parse_args(); rnd = random.Random(a.seed); moods = a.moods.split(","); TH = SC.THEMES.get(a.theme) if a.theme else None
+    a = ap.parse_args(); rnd = random.Random(a.seed); moods = a.moods.split(",")
+    if a.theme == "party": BPM["citypop80"] = (98, 112)      # 파티: 비트를 빠르게 (곡이 짧아지므로 곡 수 계산도 줄여서)
+    TH = SC.THEMES.get(a.theme) if a.theme else None
     if a.theme and not TH: raise SystemExit(f"모르는 theme: {a.theme} (가능: {', '.join(SC.THEMES)})")
     if TH: moods = TH["moods"]
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); tmp = tempfile.mkdtemp(prefix="album_"); cwd = os.getcwd(); os.chdir(tmp)
     X = int(a.xfade * SR); tracks = []; tail = None; pos = 0.0; last_mood = None; last_key = None
     outwav = os.path.join(cwd, a.out + ".wav"); w = sf.SoundFile(outwav, "w", SR, 2, subtype="PCM_16")
     used_scenes = {}; i = 0; plan = []
-    for _ in range(int(a.minutes * 60 / 140) + 4):                      # 먼저 곡 구성을 정하고, 잔잔한 곡이 앞에 오도록 순서를 잡는다
+    for _ in range(int(a.minutes * 60 / (105 if a.theme == "party" else 140)) + 4):                      # 먼저 곡 구성을 정하고, 잔잔한 곡이 앞에 오도록 순서를 잡는다
         mood = rnd.choice([m for m in moods if m != last_mood] or moods); last_mood = mood
         key = rnd.choice([k for k in KEYS if k != last_key]); last_key = key
         pad = round(rnd.uniform(.08, .14), 2) if rnd.random() < a.pad else 0.0; bpm = rnd.randint(*BPM[mood])
