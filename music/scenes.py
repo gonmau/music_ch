@@ -135,6 +135,14 @@ _RAW = [
     ("a steaming mug on a light wooden table by a window, bright snowy view outside, soft warm lamp", [("김 서린 머그잔", "A Steaming Mug"), ("따뜻한 차 한 잔의 밤", "A Night with a Cup of Tea")]),
     ("snow covered rooftops under a soft twilight sky of pale blue and pink, distant warm windows", [("눈 덮인 지붕 위의 밤", "Night over Snowy Rooftops"), ("멀리 켜진 창문들", "Distant Lit Windows")]),
     ("a cream wool blanket and a small lamp in a bright cozy living room, snow on the window", [("담요 속의 겨울", "Winter Under a Blanket"), ("눈 오는 밤의 거실", "Living Room on a Snowy Night")])]),
+ _T("party", "파티하는 밤에 듣는", "Party Night 80s City Pop Piano", ["citypop80"],
+    "불빛과 웃음이 번지던 파티의 밤, 들뜬 스윙감", "a party night of spreading lights and laughter, with a buoyant swing", [
+    ("a rooftop party at night with colorful string lights and city skyline, bokeh, festive, vibrant", [("옥상 파티의 밤", "Rooftop Party Night"), ("불빛 아래 건배", "A Toast Under the Lights"), ("도시를 내려다보던 밤", "Overlooking the City"), ("웃음이 번지는 옥상", "Laughter on the Rooftop")]),
+    ("a disco mirror ball scattering pink and gold light, bokeh, glittering, retro 80s", [("미러볼이 도는 밤", "Night of the Mirror Ball"), ("반짝이는 댄스 플로어", "The Glittering Dance Floor"), ("춤추던 80년대 밤", "Dancing in the 80s"), ("핑크빛 조명 속으로", "Into the Pink Light")]),
+    ("neon signs in pink and teal on a lively night street, bokeh, retro 80s, vibrant", [("네온이 켜진 거리", "Neon-Lit Street"), ("분홍빛 네온 아래", "Under Pink Neon"), ("밤거리의 흥얼거림", "Humming Down the Night Street"), ("불야성의 골목", "The Sleepless Alley")]),
+    ("champagne glasses clinking with golden bokeh lights, celebration, warm glow", [("샴페인이 터지던 밤", "The Night Champagne Popped"), ("잔 부딪치는 소리", "The Clink of Glasses"), ("황금빛 건배사", "A Golden Toast"), ("축하의 불빛", "Lights of Celebration")]),
+    ("fireworks over a harbor city at night, colorful bokeh, celebration", [("불꽃놀이가 터지던 항구", "Fireworks over the Harbor"), ("밤하늘의 축제", "A Festival in the Night Sky"), ("환호가 번지던 부둣가", "Cheers on the Pier"), ("하늘에 핀 불꽃", "Flowers of Fire in the Sky")]),
+    ("a vintage convertible with colorful city lights streaking past at night, retro 80s, vibrant bokeh", [("오픈카로 달리는 밤", "Night Ride in a Convertible"), ("스쳐 가는 도시의 불빛", "City Lights Rushing By"), ("파티로 가는 길", "On the Way to the Party"), ("바람을 가르던 밤", "Cutting Through the Night Wind")])]),
  _T("rainy", "비 오는 밤에 듣는", "Rainy Night 80s & 90s Piano Ballads", ["minor80", "ballad90"],
     "빗방울이 유리창을 타고 흐르던 밤의 쓸쓸한 여운", "the lonely afterglow of a night when raindrops ran down the window", [
     ("rain streaking a dark window, blurred city lights outside", [("비 내리는 밤 창가", "Rainy Night Window"), ("빗물이 흐르는 유리창", "Rain Running Down the Glass")]),

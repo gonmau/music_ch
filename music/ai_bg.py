@@ -10,9 +10,10 @@ from PIL import Image
 MODEL = "@cf/black-forest-labs/flux-1-schnell"
 from scenes import STYLE, SCENES
 STYLE_BRIGHT = "soft bright winter atmosphere, clean airy light, pale blue and white snow, gentle warm glowing lights, cozy and hopeful, high key, light exposure, gentle film grain, no people, no text"
+STYLE_PARTY = "vibrant festive party night, glowing colorful lights in pink, magenta, gold and teal, glittering bokeh, lively retro 80s mood, bright and energetic, slight film grain, no people, no text"
 def gen(prompt, session):
     acc, tok = os.environ["CF_ACCOUNT_ID"].strip(), os.environ["CF_API_TOKEN"].strip()
-    r = session.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}", headers={"Authorization": f"Bearer {tok}"}, json={"prompt": f"{prompt}. {STYLE_BRIGHT if os.environ.get('BG_BRIGHT') else STYLE}", "steps": 4}, timeout=120)
+    r = session.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}", headers={"Authorization": f"Bearer {tok}"}, json={"prompt": f"{prompt}. {(STYLE_PARTY if os.environ.get('BG_THEME') == 'party' else STYLE_BRIGHT) if os.environ.get('BG_BRIGHT') else STYLE}", "steps": 4}, timeout=120)
     if r.status_code == 429: raise RuntimeError("429")
     r.raise_for_status(); b = (r.json().get("result") or {}).get("image")
     if not b: raise RuntimeError("응답에 이미지 없음")

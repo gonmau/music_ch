@@ -21,7 +21,7 @@ on:
       theme:
         description: "밤의 서사 (고르면 곡 분위기·배경·제목·소개문이 그 테마로 정해지고 moods는 무시됨)"
         type: choice
-        options: [none, winter, rainy, happy, anticipation, flutter, hard, tired, blue, fire]
+        options: [none, winter, rainy, happy, anticipation, flutter, hard, tired, blue, fire, party]
         default: none
       texture:
         description: "질감"
@@ -105,12 +105,14 @@ jobs:
         working-directory: music
         continue-on-error: true
         env:
-          BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || '' }}
+          BG_THEME: ${{ github.event.inputs.theme }}
+          BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || github.event.inputs.theme == 'party' && '0.9' || '' }}
         run: python ai_bg.py --tracks "out/vol$(printf %02d $VOL)_tracks.json" --seed "$VOL" --source "${{ github.event.inputs.bg_source }}"
       - name: 영상 만들기 (곡마다 비주얼 랜덤)
         working-directory: music
         env:
-          BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || '' }}
+          BG_THEME: ${{ github.event.inputs.theme }}
+          BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || github.event.inputs.theme == 'party' && '0.9' || '' }}
           SNOW: ${{ github.event.inputs.theme == 'winter' && '1' || '0' }}
         run: |
           N="out/vol$(printf %02d $VOL)"

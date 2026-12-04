@@ -22,6 +22,8 @@ T = {   # 테마: (한글, 영문)
            "May this be a small pause for a tired mind.\nHow was your day?"),
  "blue": ("마음이 가라앉는 밤, 조용히 곁에 있어 드릴게요.\n지금 어떤 기분인지 편하게 적어 주세요.",
           "On blue nights, we'll quietly keep you company.\nFeel free to share how you feel."),
+ "party": ("파티하는 밤처럼 들뜬 시티팝 피아노를 모았어요.\n오늘 밤 함께 흥얼거릴 곡은 무엇인가요? 🪩",
+           "City-pop piano for a party night.\nWhich song are you humming along to tonight?"),
  "fire": ("불멍하듯 가만히 듣기 좋은 피아노입니다.\n오늘 밤 함께하는 따뜻한 음료가 있나요? 🔥",
           "Piano to listen to as if watching a fire.\nWhat warm drink are you having tonight?"),
 }

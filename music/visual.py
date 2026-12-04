@@ -42,7 +42,7 @@ def load_bg(path):
     im = Image.open(path).convert("RGB").filter(ImageFilter.GaussianBlur(3)); w, h = im.size   # 약한 블러: 혹시 생긴 글자를 읽을 수 없게 + 아날로그 느낌
     r = max(W / w, H / h); im = im.resize((int(w * r) + 1, int(h * r) + 1), Image.LANCZOS)
     ox, oy = (im.width - W) // 2, (im.height - H) // 2; a = np.asarray(im.crop((ox, oy, ox + W, oy + H))).astype("float32") * (BRIGHT or .62)
-    a *= np.array([.98, 1.01, 1.06]) if BRIGHT else np.array([1.04, 1.0, .93]); yy, xx = np.ogrid[:H, :W]
+    a *= (np.array([.98, 1.01, 1.06]) if SNOW else np.array([1.02, 1.0, 1.02])) if BRIGHT else np.array([1.04, 1.0, .93]); yy, xx = np.ogrid[:H, :W]
     return np.clip(a, 0, 255) * np.clip(1 - (.3 if BRIGHT else .6) * (((xx - W / 2) / (W / 1.2)) ** 2 + ((yy - H / 2) / (H / 1.1)) ** 2), .3, 1)[..., None]
 
 def keyboard_layout(lo=36, hi=96, x0=90, x1=W - 90):
