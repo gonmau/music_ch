@@ -115,6 +115,7 @@ jobs:
           BG_BRIGHT: ${{ github.event.inputs.theme == 'winter' && '0.95' || github.event.inputs.theme == 'party' && '0.9' || '' }}
           SNOW: ${{ github.event.inputs.theme == 'winter' && '1' || '0' }}
           FIREWORKS: ${{ github.event.inputs.theme == 'party' && '1' || '0' }}
+          RAIN: ${{ github.event.inputs.theme == 'rainy' && '1' || '0' }}
         run: |
           N="out/vol$(printf %02d $VOL)"
           python visual.py album --audio "$N.mp3" --tracks "${N}_tracks.json" --out "$N.mp4" --lp $([ "${{ github.event.inputs.captions }}" = "true" ] && echo --captions) --seed "$VOL" --corner "${{ github.event.inputs.corner }}"

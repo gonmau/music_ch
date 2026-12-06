@@ -37,6 +37,25 @@ def draw_snow(fr, T):
         y = ((T * _SN_S[i] * (.6 + _SN_R[i] / 4)) + i / _SN_N) % 1.0 * (H + 20) - 10; x = (_SN_X[i] + .02 * np.sin(T * .6 + _SN_P[i])) % 1.0 * W; r = _SN_R[i] * k
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(150 + 90 * _SN_A[i])))
 
+
+RAIN = os.environ.get("RAIN", "0") == "1"
+_RN = np.random.RandomState(11); _RN_N = 150; _RD_N = 46
+_RN_X, _RN_S, _RN_L, _RN_A = _RN.rand(_RN_N), 1.1 + _RN.rand(_RN_N) * .9, 14 + _RN.rand(_RN_N) * 30, .25 + _RN.rand(_RN_N) * .4
+_RD_X, _RD_Y, _RD_R, _RD_V, _RD_P = _RN.rand(_RD_N), _RN.rand(_RD_N), 3 + _RN.rand(_RD_N) ** 2 * 7, _RN.rand(_RD_N) * .012, _RN.rand(_RD_N) * 90
+def draw_rain(fr, T):
+    """비 효과: 비스듬한 빗줄기 + 창문 유리에 맺혀 가끔 흘러내리는 물방울 (빗소리 없이 화면만)"""
+    ov = Image.new("RGBA", fr.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); k = H / 720
+    for i in range(_RN_N):       # 빗줄기
+        y = (T * _RN_S[i] + i / _RN_N * 7.3) % 1.0 * (H + 60) - 30; x = (_RN_X[i] - .05 * T * _RN_S[i]) % 1.0 * W; L = _RN_L[i] * k
+        d.line([x, y, x - L * .22, y + L], fill=(205, 225, 245, int(255 * _RN_A[i])), width=max(1, int(1.4 * k)))
+    for i in range(_RD_N):       # 유리창 물방울: 가만히 맺혀 있다가 주기적으로 한 번 흘러내림
+        cyc = (T + _RD_P[i]) % (38 + i % 7 * 6); slide = min(max(0.0, cyc - 30) * (10 + _RD_V[i] * 1500) * k, 90 * k)
+        x = _RD_X[i] * W; y = (_RD_Y[i] * H + slide) % H; r = _RD_R[i] * k
+        if slide > 0: d.line([x, y - slide, x, y], fill=(220, 235, 250, 28), width=max(1, int(r * .5)))
+        d.ellipse([x - r * .8, y - r, x + r * .8, y + r], fill=(215, 232, 250, 55), outline=(240, 248, 255, 130), width=1)
+        d.ellipse([x - r * .35, y - r * .65, x + r * .05, y - r * .2], fill=(255, 255, 255, 170))
+    fr.alpha_composite(ov)
+
 FIREWORKS = os.environ.get("FIREWORKS", "0") == "1"
 _FW_COLS = [(255, 120, 190), (255, 210, 90), (110, 220, 255), (170, 130, 255), (255, 150, 80), (140, 255, 190)]
 def draw_fireworks(fr, T):
@@ -248,6 +267,7 @@ def render_lp(audio, tracks, out, base_dir=".", w=W, h=H, xfade=6.0, blend=1.5, 
         f = Image.blend(base(near), base(near + 1), (T - bounds[near] + blend / 2) / blend) if near is not None else base(next(j for j, bb in enumerate(bounds) if T < bb))
         wd = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fr = f.convert("RGBA")
         if SNOW: draw_snow(fr, T)
+        if RAIN: draw_rain(fr, T)
         if FIREWORKS: draw_fireworks(fr, T)
         d = ImageDraw.Draw(fr, "RGBA")
         alpha = _ease(T / .8); spd = _ease(T / 1.6) * (1 - .75 * _ease((T - (e0 + .5)) / 2.0)); ang += spd / FPS * 360 * .555

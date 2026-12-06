@@ -143,13 +143,13 @@ _RAW = [
     ("champagne glasses clinking with golden bokeh lights, celebration, warm glow", [("샴페인이 터지던 밤", "The Night Champagne Popped"), ("잔 부딪치는 소리", "The Clink of Glasses"), ("황금빛 건배사", "A Golden Toast"), ("축하의 불빛", "Lights of Celebration")]),
     ("fireworks over a harbor city at night, colorful bokeh, celebration", [("불꽃놀이가 터지던 항구", "Fireworks over the Harbor"), ("밤하늘의 축제", "A Festival in the Night Sky"), ("환호가 번지던 부둣가", "Cheers on the Pier"), ("하늘에 핀 불꽃", "Flowers of Fire in the Sky")]),
     ("a vintage convertible with colorful city lights streaking past at night, retro 80s, vibrant bokeh", [("오픈카로 달리는 밤", "Night Ride in a Convertible"), ("스쳐 가는 도시의 불빛", "City Lights Rushing By"), ("파티로 가는 길", "On the Way to the Party"), ("바람을 가르던 밤", "Cutting Through the Night Wind")])]),
- _T("rainy", "비 오는 밤에 듣는", "Rainy Night 80s & 90s Piano Ballads", ["minor80", "ballad90"],
-    "빗방울이 유리창을 타고 흐르던 밤의 쓸쓸한 여운", "the lonely afterglow of a night when raindrops ran down the window", [
-    ("rain streaking a dark window, blurred city lights outside", [("비 내리는 밤 창가", "Rainy Night Window"), ("빗물이 흐르는 유리창", "Rain Running Down the Glass")]),
-    ("wet empty street at night with reflections of streetlights, rain, blurred", [("젖은 아스팔트의 불빛", "Lights on Wet Asphalt"), ("비 오는 골목 끝", "End of the Rainy Alley")]),
-    ("bus stop shelter at night in the rain, empty bench, blurred glow", [("비 맞는 버스 정류장", "Bus Stop in the Rain"), ("막차를 기다리던 밤", "The Night I Waited for the Last Bus")]),
-    ("an umbrella resting by a door, rainy night, warm porch light", [("현관 앞의 우산", "Umbrella by the Door"), ("빗속 너머의 불빛", "Light Beyond the Rain")]),
-    ("an open window with a curtain moving, rain outside at night, dim lamp", [("창문을 두드리는 빗방울", "Raindrops on the Window"), ("비 그친 뒤의 새벽", "Dawn After the Rain")])]),
+ _T("rainy", "겨울비 오는 밤에 듣는", "Winter Rain Night 80s & 90s Piano Ballads", ["newage", "minor80"],
+    "차가운 겨울비가 유리창에 맺혀 흐르던 밤의 고요한 여운", "the quiet afterglow of a night when cold winter rain gathered and ran down the window glass", [
+    ("close-up of a cold window glass covered with many raindrops and running water streaks on a winter night, blurred warm city lights bokeh behind, deep blue tones, no people", [("겨울비 맺힌 창가", "Winter Rain on the Window"), ("유리창을 타고 흐르는 빗물", "Rain Running Down the Glass")]),
+    ("wet empty winter street at night in light rain, reflections of streetlights on the asphalt, bare trees, cold blue mist, blurred", [("젖은 겨울 거리의 불빛", "Lights on the Wet Winter Street"), ("비 내리는 겨울 골목", "Rainy Winter Alley")]),
+    ("bus stop shelter at night in cold winter rain, empty bench, fogged glass with droplets, blurred glow", [("비 맞는 겨울 정류장", "Winter Bus Stop in the Rain"), ("막차를 기다리던 겨울밤", "Waiting for the Last Bus on a Winter Night")]),
+    ("a warm lamp-lit room seen through a rain-covered window, fogged glass, droplets, cold winter night outside, steaming tea on the sill", [("김 서린 창과 따뜻한 등", "Warm Lamp Behind the Fogged Glass"), ("창가에 둔 따뜻한 차", "Warm Tea on the Windowsill")]),
+    ("rain falling on a dark quiet city at night in winter, distant glowing windows, cold blue haze, droplets on the window glass in the foreground", [("겨울비 내리는 도시", "Winter Rain over the City"), ("비 그친 뒤의 새벽", "Dawn After the Rain")])]),
  _T("happy", "행복한 밤에 듣는", "Happy Night 80s & 90s Piano Ballads", ["citypop80", "ballad90"],
     "마음이 가벼웠던 어느 밤의 밝고 따뜻한 스윙감", "the bright, warm swing of a night when everything felt light", [
     ("a warm lamp-lit living room at night with string lights, cozy", [("작은 전구가 켜진 방", "A Room of Small Lights"), ("따뜻한 조명 아래", "Under Warm Lights")]),
